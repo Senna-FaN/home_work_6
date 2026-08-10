@@ -39,28 +39,22 @@ func (b *Board) initFigures() {
 }
 
 func (b *Board) GetSize() int { return b.size }
-
 func (b *Board) GetCell(row, col int) string {
     if row >= 0 && row < b.size && col >= 0 && col < b.size {
         return b.cells[row][col]
     }
     return " "
 }
-
 func (b *Board) SetCell(row, col int, figure string) {
     if row >= 0 && row < b.size && col >= 0 && col < b.size {
         b.cells[row][col] = figure
     }
 }
-
-func (b *Board) IsWhiteCell(row, col int) bool {
-    return (row+col)%2 == 0
-}
+func (b *Board) IsWhiteCell(row, col int) bool { return (row+col)%2 == 0 }
 
 func (b *Board) Render(p1, p2 *Player) string {
     var sb strings.Builder
     letters := "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-
     sb.WriteString("   ")
     for j := 0; j < b.size; j++ {
         if j < len(letters) {
@@ -70,10 +64,8 @@ func (b *Board) Render(p1, p2 *Player) string {
         }
     }
     sb.WriteByte('\n')
-
     for i := 0; i < b.size; i++ {
         fmt.Fprintf(&sb, "%2d ", b.size-i)
-
         for j := 0; j < b.size; j++ {
             if b.IsWhiteCell(i, j) {
                 sb.WriteString("\033[48;5;255m")
@@ -86,7 +78,6 @@ func (b *Board) Render(p1, p2 *Player) string {
             sb.WriteString("\033[0m")
         }
         fmt.Fprintf(&sb, "%2d", b.size-i)
-
         switch i {
         case b.size/2 - 1:
             sb.WriteString("  ")
@@ -97,7 +88,6 @@ func (b *Board) Render(p1, p2 *Player) string {
         }
         sb.WriteByte('\n')
     }
-
     sb.WriteString("   ")
     for j := 0; j < b.size; j++ {
         if j < len(letters) {

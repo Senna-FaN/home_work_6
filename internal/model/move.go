@@ -29,12 +29,12 @@ func NewMove(number int, player *Player, fromRow, fromCol, toRow, toCol int, fig
     }
 }
 
-func (m *Move) GetNumber() int          { return m.number }
-func (m *Move) GetPlayer() *Player      { return m.player }
-func (m *Move) GetFrom() (int, int)    { return m.fromRow, m.fromCol }
-func (m *Move) GetTo() (int, int)      { return m.toRow, m.toCol }
-func (m *Move) GetFigure() string       { return m.figure }
-func (m *Move) GetTimestamp() time.Time { return m.timestamp }
+func (m *Move) GetNumber() int           { return m.number }
+func (m *Move) GetPlayer() *Player       { return m.player }
+func (m *Move) GetFrom() (int, int)      { return m.fromRow, m.fromCol }
+func (m *Move) GetTo() (int, int)        { return m.toRow, m.toCol }
+func (m *Move) GetFigure() string        { return m.figure }
+func (m *Move) GetTimestamp() time.Time  { return m.timestamp }
 
 func (m *Move) GetDescription() string {
     letters := "ABCDEFGHIJKLMNOPQRSTUVWXYZ"

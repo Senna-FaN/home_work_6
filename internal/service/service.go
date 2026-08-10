@@ -7,19 +7,37 @@ import (
     "time"
 )
 
-func GenerateAndStore() {
-    // В новых версиях Go можно заменить на локальный генератор,
-    // но для совместимости оставлен вызов Seed
-    rand.Seed(time.Now().UnixNano())
-    switch rand.Intn(3) {
-    case 0:
-        p := model.NewPlayer("Random", "белые")
-        repository.Save(p)
-    case 1:
-        g := model.NewGame(8, "Случайный1", "Случайный2")
-        repository.Save(g)
-    case 2:
-        m := model.NewMove(99, nil, 0, 0, 0, 0, "?")
-        repository.Save(m)
-    }
+func StartProducer(ch chan<- model.Entity, stop <-chan struct{}) {
+    go func() {
+        ticker := time.NewTicker(1 * time.Second)
+        defer ticker.Stop()
+        for {
+            select {
+            case <-stop:
+                return
+            case <-ticker.C:
+                switch rand.Intn(3) {
+                case 0:
+                    ch <- model.NewPlayer("Random", "белые")
+                case 1:
+                    ch <- model.NewGame(8, "Случайный1", "Случайный2")
+                case 2:
+                    ch <- model.NewMove(99, nil, 0, 0, 0, 0, "?")
+                }
+            }
+        }
+    }()
+}
+
+func StartConsumer(ch <-chan model.Entity, stop <-chan struct{}) {
+    go func() {
+        for {
+            select {
+            case <-stop:
+                return
+            case e := <-ch:
+                repository.Save(e)
+            }
+        }
+    }()
 }

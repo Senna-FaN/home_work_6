@@ -15,15 +15,10 @@ func (p *Player) GetName() string  { return p.name }
 func (p *Player) GetColor() string { return p.color }
 
 func (p *Player) SetName(name string) {
-    if name != "" {
-        p.name = name
-    }
+    if name != "" { p.name = name }
 }
-
 func (p *Player) SetColor(color string) {
-    if color == "белые" || color == "чёрные" {
-        p.color = color
-    }
+    if color == "белые" || color == "чёрные" { p.color = color }
 }
 
 func (p *Player) GetInfo() string {
