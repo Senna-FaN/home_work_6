@@ -1,19 +1,23 @@
 package service
 
 import (
+    "context"
     "home_work_6/internal/model"
     "home_work_6/internal/repository"
     "math/rand"
+    "sync"
     "time"
 )
 
-func StartProducer(ch chan<- model.Entity, stop <-chan struct{}) {
+func StartProducer(ctx context.Context, wg *sync.WaitGroup, ch chan<- model.Entity) {
+    wg.Add(1)
     go func() {
+        defer wg.Done()
         ticker := time.NewTicker(1 * time.Second)
         defer ticker.Stop()
         for {
             select {
-            case <-stop:
+            case <-ctx.Done():
                 return
             case <-ticker.C:
                 switch rand.Intn(3) {
@@ -29,11 +33,13 @@ func StartProducer(ch chan<- model.Entity, stop <-chan struct{}) {
     }()
 }
 
-func StartConsumer(ch <-chan model.Entity, stop <-chan struct{}) {
+func StartConsumer(ctx context.Context, wg *sync.WaitGroup, ch <-chan model.Entity) {
+    wg.Add(1)
     go func() {
+        defer wg.Done()
         for {
             select {
-            case <-stop:
+            case <-ctx.Done():
                 return
             case e := <-ch:
                 repository.Save(e)
